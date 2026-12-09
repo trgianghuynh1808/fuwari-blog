@@ -23,6 +23,7 @@ export type SiteConfig = {
 	banner: {
 		enable: boolean;
 		src: string;
+		video?: string; // Optional looping video (path under /public), replaces the image when set
 		position?: "top" | "center" | "bottom" | string;
 		credit: {
 			enable: boolean;

@@ -15,6 +15,7 @@ import {
 	PAGE_WIDTH,
 	BLOG_POST_WIDTH,
 } from "../constants/constants";
+import { url } from "../utils/url-utils";
 import Layout from "./Layout.astro";
 
 interface Props {
@@ -56,10 +57,15 @@ const mainPanelTop = siteConfig.banner.enable
 
 <!-- Banner -->
 {siteConfig.banner.enable && <div id="banner-wrapper" class={`absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
-    <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700 opacity-0 scale-105"]}
-                  src={siteConfig.banner.src} position={siteConfig.banner.position}
-    >
-    </ImageWrapper>
+    {siteConfig.banner.video
+        ? <video id="banner" class="object-cover w-full h-full transition duration-700 opacity-0 scale-105"
+                 style={`object-position: ${siteConfig.banner.position || "center"}`}
+                 src={url(siteConfig.banner.video)} autoplay loop muted playsinline preload="auto"
+                 aria-hidden="true" disablepictureinpicture></video>
+        : <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700 opacity-0 scale-105"]}
+                      src={siteConfig.banner.src} position={siteConfig.banner.position}
+        >
+        </ImageWrapper>}
 </div>}
 
 <!-- Main content -->
