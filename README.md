@@ -1,4 +1,4 @@
-# 📝 Hành Trình của Eri
+# 📝 Góc nhỏ của Eri
 
 ![Node.js >= 20](https://img.shields.io/badge/node.js-%3E%3D20-brightgreen)
 ![pnpm >= 9](https://img.shields.io/badge/pnpm-%3E%3D9-blue)
@@ -19,7 +19,6 @@ Quick map of everything the blog depends on. Check here first when something bre
 | **Supabase** | Database for the comment system (`comments` table) | Supabase dashboard | Free tier pauses after about 7 days of inactivity |
 | **GitHub Actions** | `Keep Supabase Alive` workflow queries Supabase every 2 days | Repo → Actions | Needs repo secrets (see below). Scheduled runs can be delayed or skipped |
 | **UptimeRobot** | Pings `https://blog.eridev.asia/` every 5 minutes (uptime + keeps site warm) | uptimerobot.com | Free plan, 1 HTTP monitor |
-| **GitHub GraphQL API** | Fetches pinned repos for the About page at build time | Personal access token in GitHub → Settings → Developer settings | Token needs no scopes. If it expires, the About page falls back to a static list |
 | **Pagefind** | Static search index, generated during build | Build step | No account needed |
 | **Obsidian + Templater** | Writing environment (local only) | Local machine | See "Writing a new post" |
 
@@ -32,8 +31,6 @@ Copy `env.example` to `.env` for local development. On Vercel set them in Projec
 | `SITE_URL`                  | `astro.config.mjs`  | Site domain, default `https://blog.eridev.asia/`. Change when the domain changes |
 | `PUBLIC_SUPABASE_URL`       | Comment system      | Supabase project URL                                               |
 | `PUBLIC_SUPABASE_ANON_KEY`  | Comment system      | Supabase anon key                                                  |
-| `GITHUB_TOKEN`              | About page (build)  | Token used to read pinned repos via GraphQL                        |
-| `GITHUB_USERNAME`           | About page (build)  | GitHub username whose pinned repos are shown                       |
 
 GitHub repository secrets (Settings → Secrets and variables → Actions), used by `Keep Supabase Alive`:
 - `PUBLIC_SUPABASE_URL`
@@ -65,12 +62,6 @@ Posts are written in Obsidian and previewed with the dev server.
 - Prefer GitHub-style callouts (`> [!NOTE]`) so they render in both Obsidian and the site. Fuwari-only syntax (`:::tip[Title]`, `::github{repo="..."}`, code block options) is listed inside the template.
 - `_templates/` and `.obsidian/` are not part of the site: Astro ignores files starting with `_`, and `.obsidian/` is gitignored.
 
-## 📌 About Page: Pinned Repos
-
-The "Repo nổi bật" section is generated at build time from the pinned repos of the GitHub profile (`src/utils/github-pinned.ts`, rendered by `src/components/misc/GithubPinnedCards.astro`). Data is fetched with `GITHUB_TOKEN`, so visitors never hit the GitHub API rate limit.
-- After changing pinned repos on GitHub, redeploy on Vercel to update the site.
-- If the token is missing or expired, a static fallback list in `GithubPinnedCards.astro` is used.
-
 ## 🚀 Local Development
 
 1. Install [pnpm](https://pnpm.io) if you haven't: `npm install -g pnpm`
@@ -95,8 +86,6 @@ The "Repo nổi bật" section is generated at build time from the pinned repos 
 | Symptom | Likely cause | Fix |
 |:--|:--|:--|
 | Comments fail to load or save | Supabase project paused | Restore it in the Supabase dashboard, check that `Keep Supabase Alive` runs and its secrets exist |
-| About page repo cards show "Waiting for api.github.com..." | `GITHUB_TOKEN` missing or expired, build used the fallback | Check the build log for `[github-pinned]`, update the token on Vercel, redeploy |
-| Site shows the old domain in links or RSS | `SITE_URL` not updated | Update `SITE_URL` on Vercel and redeploy |
 | Scheduled GitHub Action does not run | GitHub skips or delays cron on forks and busy periods | Use UptimeRobot for anything time-critical |
 | Draft post not visible online | Expected: drafts are hidden in production | Set `draft: false` |
 

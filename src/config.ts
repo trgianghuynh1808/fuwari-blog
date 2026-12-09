@@ -8,8 +8,8 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Hành Trình của Eri",
-	subtitle: "Happy reading for guys",
+	title: "Góc nhỏ của Eri",
+	subtitle: "Pha ly trà, ngồi đọc một chút",
 	lang: "vi", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
 		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
@@ -18,6 +18,7 @@ export const siteConfig: SiteConfig = {
 	banner: {
 		enable: true,
 		src: "assets/images/banner.jpeg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+		video: "/header-bg.mp4", // Looping muted video banner, served from /public. Remove to use the image only
 		position: "50% 90%", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
 		credit: {
 			enable: false, // Display the credit text of the banner image
@@ -90,8 +91,8 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Hành Trình của Eri",
-	bio: "Chúc mọi người ngày vui \n ^.^~",
+	name: "Eri",
+	bio: "Mưa rơi ngoài hiên, trang sách mở ra \n ☕ ~",
 	links: [
 		// {
 		// 	name: "Twitter",
