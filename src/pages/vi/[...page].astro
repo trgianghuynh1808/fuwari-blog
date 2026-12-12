@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from "astro";
+import { PAGE_SIZE } from "../../constants/constants";
+import { getSortedPosts } from "../../utils/content-utils";
+import HomeView from "../../views/HomeView.astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allBlogPosts = await getSortedPosts("vi");
+	return paginate(allBlogPosts, { pageSize: PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+<HomeView page={page} lang="vi" />

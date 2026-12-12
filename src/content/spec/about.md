@@ -1,15 +1,15 @@
-# Giới thiệu
+# About
 
-Chào bạn, mời bạn ghé vào góc nhỏ này. Ngoài trời đang mưa, pha ly trà rồi ngồi xuống đọc một chút nhé ☕
+Hello, and welcome to my little corner. It's raining outside, so brew a cup of tea and sit down to read for a while ☕
 
-### Về mình:
+### About me:
 
-Mình là Eri, một Software Engineer. Góc nhỏ này là nơi mình ghi lại những điều đã học, cùng những suy nghĩ và cảm xúc của riêng mình, như những trang nhật ký viết chậm bên hiên nhà.
+I'm Eri, a Software Engineer. This little corner is where I write down what I've learned, along with my own thoughts and feelings, like pages of a diary written slowly on the porch.
 
-Mình học được rất nhiều từ văn hóa chia sẻ của các anh chị đi trước, và đó cũng là động lực để mình tiếp nối. Mong rằng những gì mình viết ra có thể hữu ích với ai đó. Cảm ơn bạn đã ghé qua!
+I've learned so much from the sharing culture of those who came before me, and that's what motivates me to carry it on. I hope what I write can be useful to someone. Thank you for stopping by!
 
-### Muốn trò chuyện cùng mình?
+### Want to chat?
 
-Nếu bạn có góp ý, câu hỏi, hay chỉ đơn giản muốn nói lời chào, cứ gửi thư cho mình nhé:
+If you have feedback, a question, or simply want to say hi, feel free to send me a letter:
 
 - Email 📮: trgianghuynhdev1808@gmail.com

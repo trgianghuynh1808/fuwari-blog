@@ -1,5 +1,5 @@
 import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
+import { DEFAULT_LANG, i18n } from "@i18n/translation";
 
 export function pathsEqual(path1: string, path2: string) {
 	const normalizedPath1 = path1.replace(/^\/|\/$/g, "").toLowerCase();
@@ -12,25 +12,42 @@ function joinUrl(...parts: string[]): string {
 	return joined.replace(/\/+/g, "/");
 }
 
-export function getPostUrlBySlug(slug: string): string {
-	return url(`/posts/${slug}/`);
+/** Prefix a path with the language segment (default language has no prefix) */
+export function localizedUrl(path: string, lang: string = DEFAULT_LANG): string {
+	const clean = path.startsWith("/") ? path : `/${path}`;
+	return url(lang === DEFAULT_LANG ? clean : `/${lang}${clean}`);
 }
 
-export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+/** Strip a leading "/vi" so the remaining path can be re-localized */
+export function stripLangPrefix(pathname: string): string {
+	return pathname.replace(/^\/vi(?=\/|$)/, "") || "/";
 }
 
-export function getCategoryUrl(category: string | null): string {
+export function getPostUrlBySlug(slug: string, lang: string = DEFAULT_LANG): string {
+	return localizedUrl(`/posts/${slug}/`, lang);
+}
+
+export function getTagUrl(tag: string, lang: string = DEFAULT_LANG): string {
+	if (!tag) return localizedUrl("/archive/", lang);
+	return localizedUrl(`/archive/?tag=${encodeURIComponent(tag.trim())}`, lang);
+}
+
+export function getCategoryUrl(
+	category: string | null,
+	lang: string = DEFAULT_LANG,
+): string {
 	if (
 		!category ||
 		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
+		category.trim().toLowerCase() ===
+			i18n(I18nKey.uncategorized, lang).toLowerCase()
 	)
-		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+		return localizedUrl("/archive/?uncategorized=true", lang);
+	return localizedUrl(
+		`/archive/?category=${encodeURIComponent(category.trim())}`,
+		lang,
+	);
 }
-
 export function getDir(path: string): string {
 	const lastSlashIndex = path.lastIndexOf("/");
 	if (lastSlashIndex < 0) {

@@ -1,0 +1,43 @@
+---
+import ArchivePanel from "@components/ArchivePanel.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n as baseI18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "../utils/content-utils";
+import { getSiteTexts, profileConfig } from "../config";
+import { localizedUrl } from "../utils/url-utils";
+
+interface Props {
+	lang: string;
+}
+const { lang } = Astro.props;
+const i18n = (key: I18nKey) => baseI18n(key, lang);
+const texts = getSiteTexts(lang);
+const archiveUrl = new URL(localizedUrl("/archive/", lang), Astro.site).href;
+const sortedPostsList = await getSortedPostsList(lang);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	headline: i18n(I18nKey.archive),
+	description: `${texts.subtitle} - ${i18n(I18nKey.archive)} of all blog posts`,
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": archiveUrl
+	},
+	author: {
+		"@type": "Person",
+		name: profileConfig.name,
+		url: Astro.site,
+	},
+	datePublished: new Date().toISOString().split('T')[0],
+	dateModified: new Date().toISOString().split('T')[0],
+	numberOfItems: sortedPostsList.length,
+};
+---
+
+<MainGridLayout title={i18n(I18nKey.archive)} canonicalUrl={archiveUrl}>
+    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
+</MainGridLayout>
+

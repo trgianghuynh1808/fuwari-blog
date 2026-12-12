@@ -8,9 +8,9 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Góc nhỏ của Eri",
-	subtitle: "Pha ly trà, ngồi đọc một chút",
-	lang: "vi", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	title: "Eri's Little Corner",
+	subtitle: "Brew a cup of tea, sit and read for a while",
+	lang: "en", // Default language (served at "/"); other languages live under "/<lang>/", see src/i18n Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
 		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
 		fixed: false, // Hide the theme color picker for visitors
@@ -81,6 +81,26 @@ export const siteConfig: SiteConfig = {
 	],
 };
 
+// Site texts per language. Anything missing falls back to siteConfig / profileConfig (English).
+export const localizedTexts: {
+	[lang: string]: { title: string; subtitle: string; bio: string };
+} = {
+	en: {
+		title: siteConfig.title,
+		subtitle: siteConfig.subtitle,
+		bio: "Rain on the porch, a book open \n ☕ ~",
+	},
+	vi: {
+		title: "Góc nhỏ của Eri",
+		subtitle: "Pha ly trà, ngồi đọc một chút",
+		bio: "Mưa rơi ngoài hiên, trang sách mở ra \n ☕ ~",
+	},
+};
+
+export function getSiteTexts(lang: string) {
+	return localizedTexts[lang] ?? localizedTexts.en;
+}
+
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
@@ -92,7 +112,7 @@ export const navBarConfig: NavBarConfig = {
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 	name: "Eri",
-	bio: "Mưa rơi ngoài hiên, trang sách mở ra \n ☕ ~",
+	bio: "Rain on the porch, a book open \n ☕ ~",
 	links: [
 		// {
 		// 	name: "Twitter",

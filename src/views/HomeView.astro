@@ -1,0 +1,51 @@
+---
+import Pagination from "../components/control/Pagination.astro";
+import PostPage from "../components/PostPage.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { localizedUrl } from "../utils/url-utils";
+import { getSiteTexts, profileConfig } from "../config";
+
+interface Props {
+	page: any;
+	lang: string;
+}
+const { page, lang } = Astro.props;
+const texts = getSiteTexts(lang);
+const pagePath = page.currentPage === 1 ? "/" : `/${page.currentPage}/`;
+const pageCanonical = new URL(localizedUrl(pagePath, lang), Astro.site).href;
+
+const len = page.data.length;
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": page.currentPage === 1 ? "Blog" : "CollectionPage",
+	headline: page.currentPage === 1 ? `${texts.title} - Blog` : `Blog Posts - Page ${page.currentPage}`,
+	description: page.currentPage === 1
+		? `${texts.subtitle} - Blog about various topics and insights`
+		: `Blog posts page ${page.currentPage} of ${page.totalPages}`,
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": pageCanonical
+	},
+	author: {
+		"@type": "Person",
+		name: profileConfig.name,
+		url: Astro.site,
+	},
+	datePublished: new Date().toISOString().split('T')[0],
+	dateModified: new Date().toISOString().split('T')[0],
+	numberOfItems: page.data.length,
+	...(page.currentPage > 1 && {
+		isPartOf: {
+			"@type": "Blog",
+			"@id": new URL(localizedUrl("/", lang), Astro.site).href
+		}
+	})
+};
+---
+
+<MainGridLayout canonicalUrl={pageCanonical}>
+    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <PostPage page={page}></PostPage>
+    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+</MainGridLayout>

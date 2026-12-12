@@ -3,8 +3,9 @@ import type { CollectionEntry } from "astro:content";
 import path from "node:path";
 import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
+import { useTranslations } from "../i18n/translation";
 import { getDir } from "../utils/url-utils";
+import { getPostSlug } from "../utils/content-utils";
 import ImageWrapper from "./misc/ImageWrapper.astro";
 import PostMetadata from "./PostMeta.astro";
 import PostCommentCount from "./PostCommentCount.astro";
@@ -44,6 +45,7 @@ const hasCover = image !== undefined && image !== null && image !== "";
 const coverWidth = "28%";
 
 const { remarkPluginFrontmatter } = await entry.render();
+const i18n = useTranslations(Astro.url);
 ---
 <div class:list={["card-base flex flex-col-reverse md:flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative", className]} style={style}>
     <div class:list={["pl-6 md:pl-9 pr-6 md:pr-2 pt-6 md:pt-7 pb-6 relative", {"w-full md:w-[calc(100%_-_52px_-_12px)]": !hasCover, "w-full md:w-[calc(100%_-_var(--coverWidth)_-_12px)]": hasCover}]}>
@@ -78,7 +80,7 @@ const { remarkPluginFrontmatter } = await entry.render();
             </div>
             <div>|</div>
             <div>
-                <PostCommentCount postSlug={entry.slug} isListPage={true} />
+                <PostCommentCount postSlug={getPostSlug(entry)} isListPage={true} />
             </div>
         </div>
 

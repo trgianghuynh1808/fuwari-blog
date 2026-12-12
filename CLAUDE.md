@@ -18,6 +18,24 @@ Khi Eri viết bài mới (hoặc nhờ "review bài", "sửa văn phong"), đ�
 6. **Giọng chủ động, từ kinh nghiệm cá nhân.** Ưu tiên "mình nhận ra", "theo kinh nghiệm của mình" thay vì câu khẳng định khô khan.
 7. **Giữ nguyên cấu trúc bài**: frontmatter, callout (`:::note`, `:::tip`...), bảng, hình ảnh, link series. Chỉ đụng vào frontmatter khi có lỗi rõ ràng (typo trong title/description).
 
+## Đa ngôn ngữ (EN mặc định, VI phụ)
+
+- Tiếng Anh là ngôn ngữ mặc định (`/`), tiếng Việt ở `/vi/`.
+- Mỗi bài: `src/content/posts/<slug>/index.md` (EN) và `index.vi.md` (VI), cùng thư mục, dùng chung ảnh và slug. Trang About: `src/content/spec/about.md` / `about.vi.md`. Bài chưa có bản dịch thì nút chuyển ngôn ngữ dẫn về trang chủ của ngôn ngữ kia.
+- Link nội bộ trong `index.vi.md` phải có tiền tố `/vi/` (ví dụ `/vi/posts/scrum-ban-part-1/`).
+- Chuỗi giao diện: `src/i18n/languages/en.ts`, `vi.ts`. Tên site/subtitle/bio theo ngôn ngữ: `localizedTexts` trong `src/config.ts`.
+- Thêm ngôn ngữ mới: khai báo trong `SUPPORTED_LANGS` (`src/i18n/translation.ts`), `i18n.locales` (`astro.config.mjs`), `localizedTexts`, và tạo thư mục `src/pages/<lang>/` giống `src/pages/vi/`.
+
+### Khi dịch / viết bài tiếng Anh
+
+Giữ nguyên tinh thần "góc nhỏ, trời mưa, ly trà":
+
+1. Giọng một người bạn kể chuyện chậm rãi: xưng "I", gọi người đọc là "you" hoặc "everyone". Câu ngắn, ấm áp, không học thuật hay trang trọng quá mức.
+2. Giữ nguyên nội dung kỹ thuật, ý kiến, cấu trúc (frontmatter, callout, bảng, ảnh, link series). Chỉ chuyển ngữ, không thêm bớt ý.
+3. Giữ thuật ngữ và tên riêng (Scrum, Sprint, ticket, WIP limit, cycle time...) nhất quán trong cả bài.
+4. Mở bài mời người đọc ngồi xuống, kết bài hẹn gặp lại nhẹ nhàng; emoji tiết chế (☕ và vài cái tương tự). Các từ vùng miền ("chi", "nha") chuyển thành giọng thân mật tương đương, không dịch máy móc.
+5. Nhớ dịch cả `title`, `description`, và đổi `category` nếu muốn hiển thị tên danh mục theo ngôn ngữ.
+
 ## Cách làm việc
 
 - Sửa trực tiếp vào file bài viết, sau đó tóm tắt ngắn gọn những chỗ đã đổi để Eri duyệt (nêu rõ các lỗi chính tả đã sửa và các câu đã viết lại đáng kể).

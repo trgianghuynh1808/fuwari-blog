@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { licenseConfig, profileConfig } from "../../config";
 import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
+import { useTranslations } from "../../i18n/translation";
 import { formatDateToYYYYMMDD } from "../../utils/date-utils";
 
 interface Props {
@@ -17,6 +17,7 @@ const className = Astro.props.class;
 const profileConf = profileConfig;
 const licenseConf = licenseConfig;
 const postUrl = decodeURIComponent(Astro.url.toString());
+const i18n = useTranslations(Astro.url);
 ---
 <div class={`relative transition overflow-hidden bg-[var(--license-block-bg)] py-5 px-6 ${className}`}>
     <div class="transition font-bold text-black/75 dark:text-white/75">

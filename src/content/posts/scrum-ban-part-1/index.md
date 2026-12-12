@@ -1,7 +1,7 @@
 ---
-title: "Scrumban Process - Phần 1: Giới thiệu"
+title: "Scrumban Process - Part 1: Introduction"
 published: 2026-11-01
-description: Scrumban là gì? Vì sao Scrumban đang trở thành xu hướng...
+description: What is Scrumban? And why is it becoming a trend...
 image: ./scrum-ban.jpg
 tags:
   - Scrumban
@@ -11,62 +11,62 @@ draft: false
 ---
 
 :::note[Series]
-Mình chia loạt bài này thành nhiều phần để mọi người đọc nhẹ nhàng hơn. Series gồm có:
+I split this series into several parts so it's easier to read at a relaxed pace. The series includes:
 
-- [Phần 1: Giới thiệu các yếu tố của Scrumban.](/posts/scrum-ban-part-1/)
-- [Phần 2: Scrumban workflow và các yếu tố có thể ảnh hưởng trong quá trình vận hành.](/posts/scrum-ban-part-2/)
+- [Part 1: Introducing the elements of Scrumban.](/posts/scrum-ban-part-1/)
+- [Part 2: The Scrumban workflow and the factors that can affect how it runs.](/posts/scrum-ban-part-2/)
   :::
 
-> Mình từng làm Scrum Master cho một nhóm nhỏ (~5 người). Trong quá trình vận hành, mình nhận ra các mô hình phát triển phần mềm quen thuộc như Kanban, Waterfall, Scrum... chưa thực sự vừa vặn với nhóm.\
-> Ví dụ với **Scrum**:
+> I used to be a Scrum Master for a small team (~5 people). While running it, I realized that the familiar development models like Kanban, Waterfall, Scrum... didn't quite fit us.\
+> Take **Scrum**, for example:
 >
-> - Nhóm nhỏ nhưng Scrum lại cần đủ các vai trò: Scrum Master, Product Owner, Development Team. Kết quả là các vai trò bị chồng lên nhau (mỗi người phải gánh nhiều vai trò).
-> - Khó chọn Sprint Time cho vừa: chu kỳ quá ngắn thì nguồn lực không đủ để hoàn thành trọn vẹn một tính năng, còn quá dài thì lại không hợp với định hướng Continuous Delivery.
-> - Các buổi họp của Scrum (Daily, Start Sprint, End Sprint, Retrospective) tốn khá nhiều thời gian. Mục đích của chúng là đảm bảo tính minh bạch, nhưng với nhóm nhỏ thì việc này hoàn toàn có thể làm nhẹ nhàng mà không cần họp nhiều đến vậy.
+> - The team was small, yet Scrum asks for all of its roles: Scrum Master, Product Owner, Development Team. The result was overlapping roles (everyone had to carry several hats).
+> - It was hard to pick the right Sprint length: too short and we didn't have the resources to finish a feature properly, too long and it no longer fit the Continuous Delivery mindset.
+> - Scrum's meetings (Daily, Start Sprint, End Sprint, Retrospective) take quite a lot of time. Their purpose is transparency, but for a small team that can easily be done in a lighter way, without so many meetings.
 
-## Vậy Scrumban là gì?
+## So what is Scrumban?
 
-Scrumban là sự kết hợp những điểm hay của Scrum và Kanban thành một framework quản lý dự án lai (mọi người có thể xem trước tổng quan qua banner của bài viết nhé).
+Scrumban combines the best parts of Scrum and Kanban into a hybrid project management framework (you can get a quick overview from the banner of this post).
 
-### <u>A. Kế thừa các yếu tố từ Scrum</u>
+### <u>A. What it inherits from Scrum</u>
 
 - **Sprint:**
-  - <u>Với Scrum:</u> một Sprint sẽ kéo dài từ _2-4 tuần_, phụ thuộc vào quy mô của mục tiêu trong Sprint.
-  - <u>Với Scrumban:</u> thời gian của Sprint (hay Iteration) ngắn hơn _(2 tuần)_. Thời gian Sprint được cố định, không đẩy thêm ticket khi chưa hoàn thành, để vẫn giữ được mục tiêu Continuous Delivery.
-- **Daily Standup:** thời lượng < 10 phút. Cả nhóm sẽ xoay quanh 3 câu hỏi: Đã hoàn thành chi? Đang làm chi? Có vướng mắc chi không?
-- **Sprint Planning:** cùng nhau xác định mục tiêu của Sprint và lượng ticket vừa sức với thời lượng Sprint.
-  - <u>Với Scrum:</u> bước lập kế hoạch dùng để ước lượng thời gian cần cho mục tiêu, từ đó chọn thời lượng Sprint cho phù hợp.
-  - <u>Với Scrumban:</u> ở bước lập kế hoạch cần chốt số lượng ticket có thể hoàn thành trong một Iteration với thời gian cố định. \
-    _=> Ước lượng sẽ chính xác hơn vì mình chỉ lên kế hoạch trong một khoảng thời gian đủ nhỏ._
-- **Vai trò (tùy chọn):** Scrumban không chia nhiều vai trò, thông thường chỉ có Development Team và Project Manager (tùy chọn). Project Manager giúp mục tiêu đề ra bám sát nhu cầu thực tế của dự án.
-- **Retrospective (tùy chọn):** thông thường buổi này được làm vào cuối mỗi Sprint. Theo kinh nghiệm của mình, với tần suất đó thường chỉ kịp cải thiện những vấn đề nhỏ lẻ. Trong phát triển phần mềm, vấn đề cốt lõi hầu như nằm ở yếu tố con người, mà điều này thì không thể thay đổi trong một sớm một chiều. Cá nhân mình gợi ý khoảng 2-3 Sprint/lần sẽ vừa phải hơn.
+  - <u>With Scrum:</u> a Sprint lasts _2-4 weeks_, depending on the size of the Sprint goal.
+  - <u>With Scrumban:</u> the Sprint (or Iteration) is shorter _(2 weeks)_. Its length is fixed, and no extra tickets are pushed in before the current ones are done, so the Continuous Delivery goal stays intact.
+- **Daily Standup:** under 10 minutes. The whole team revolves around 3 questions: What did I finish? What am I working on? Is anything blocking me?
+- **Sprint Planning:** together we set the Sprint goal and pick the amount of tickets that fits the Sprint's length.
+  - <u>With Scrum:</u> planning is used to estimate the time the goal needs, and then to choose a suitable Sprint length.
+  - <u>With Scrumban:</u> planning is about deciding how many tickets can be finished within one Iteration of fixed length. \
+    _=> Estimates become more accurate, because we only plan within a small enough window of time._
+- **Roles (optional):** Scrumban doesn't split people into many roles. Usually there is just the Development Team and a Project Manager (optional). The Project Manager helps keep the goals close to the real needs of the project.
+- **Retrospective (optional):** it is usually held at the end of every Sprint. From my own experience, at that frequency we only manage to fix small, scattered problems. In software development the core issues mostly come from people, and people can't change overnight. Personally, I'd suggest once every 2-3 Sprints as a gentler pace.
 
-### <u>B. Kế thừa các yếu tố từ Kanban </u>
+### <u>B. What it inherits from Kanban</u>
 
-- **Kanban board:** Scrumban kế thừa Visualize Work của Kanban, giúp tổng quát hóa quy trình làm việc bằng những trạng thái dễ hình dung hơn (không thuần kỹ thuật).
-- **Pull system:** Lượng ticket đưa vào board sẽ vừa với sức chứa của nhóm, thay vì kéo thật nhiều cho đầy.
+- **Kanban board:** Scrumban inherits Kanban's Visualize Work, which lays out the workflow as states that are easier to picture (not purely technical ones).
+- **Pull system:** the number of tickets placed on the board fits the team's capacity, rather than pulling in as many as possible just to fill it up.
 
 :::important
-_Với mình, việc nhóm có kiểm soát được khối lượng công việc và quy trình phát triển có suôn sẻ hay không phụ thuộc rất nhiều vào tư duy của người điều phối (với Scrum là Scrum Master, với Scrumban là Project Manager). \
-Không chỉ quyết định xem Sprint này làm những gì, người điều phối còn cần hiểu những khó khăn nhóm đang gặp, bối cảnh của Sprint và những thay đổi liên tục trong quá trình vận hành, để có thể hành động đúng lúc._\
-**_Sứ mệnh của người điều phối là giúp quá trình vận hành suôn sẻ nhất có thể và giảm bớt áp lực cho các bên._**
+_To me, whether a team keeps its workload under control and whether the development process runs smoothly depends a great deal on the mindset of the person who coordinates (the Scrum Master in Scrum, the Project Manager in Scrumban). \
+Besides deciding what to do in this Sprint, the coordinator needs to understand the difficulties the team is facing, the context of the Sprint and the constant changes along the way, so they can act at the right moment._\
+**_The coordinator's mission is to keep things running as smoothly as possible and to ease the pressure on everyone involved._**
 :::
 
-- **Work-in-progress (WIP) limit**: đặt giới hạn số ticket ở từng giai đoạn. Kanban trực quan hóa quy trình sản xuất, nên mỗi trạng thái của ticket sẽ do một vai trò đảm nhiệm. Khi ticket dồn lại quá nhiều ở một vai trò sẽ gây nghẽn cổ chai, và về lâu dài còn ảnh hưởng đến sức khỏe tinh thần của thành viên.
+- **Work-in-progress (WIP) limit**: set a limit on the number of tickets at each stage. Kanban visualizes the production process, so each ticket state is handled by one role. When too many tickets pile up on one role, it creates a bottleneck, and in the long run it also affects the mental health of the members.
 
-- **Continuous workflow**: với Scrum, ticket phải hoàn thành hết trong Sprint, còn Scrumban cho phép quy trình chạy liên tục. Nghĩa là khi kết thúc Sprint, không bắt buộc mọi ticket phải đi hết đến bước cuối cùng. Có thể vẫn còn vài ticket đang chờ bàn giao sang Sprint sau...
+- **Continuous workflow**: with Scrum, tickets must be finished within the Sprint, while Scrumban lets the process keep flowing. That means at the end of a Sprint, not every ticket has to reach the final step. A few tickets may still be waiting to be delivered in the next Sprint...
 
-- **Focus on cycle time**: mục tiêu của Kanban không phải là làm thật nhiều ticket, cũng không phải chạy theo mục tiêu, mà là tối ưu cycle time (thời gian từ lúc ticket được lên kế hoạch đến lúc bàn giao). Nói nôm na là làm mượt từng bước trong quy trình sản xuất. Khi đó mục tiêu sẽ đến dễ dàng hơn, và áp lực thực thi cũng nhẹ đi.
+- **Focus on cycle time**: Kanban's goal isn't to finish as many tickets as possible, nor to chase targets, but to optimize cycle time (the time from when a ticket is planned until it is delivered). Put simply, it's about smoothing out every step of the process. When that happens, the goals come more easily, and the pressure to execute eases too.
 
-### <u>C. Tổng quan</u>
+### <u>C. Overview</u>
 
-| Loại                  | Scrum                                                                  | Kanban                                                         | Scrumban                                                                                                   |
-| --------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Cách tiếp cận**     | Nghiêm ngặt                                                            | Linh hoạt và thoải mái                                         | Cân bằng                                                                                                   |
-| **Vai trò**           | Vai trò được định nghĩa: Product Owner, Scrum Master, Development Team | Không có vai trò định sẵn, nhưng nhiều nhóm có Project Manager | Không có vai trò định sẵn, nhưng thường có Project Manager                                                 |
-| **Chu kỳ/thời gian**  | Sprint cố định, thường kéo dài 2-4 tuần                                | Quy trình làm việc liên tục không có vòng lặp cố định          | Chu kỳ làm việc ngắn, gọi là Iteration, kéo dài tối đa 2 tuần                                             |
-| **Quản lý công việc** | Push system: công việc được giao cho thành viên                   | Pull system: thành viên tự chọn công việc                      | Pull & push system: Project Manager đẩy công việc vào cột To-Do, nhưng thành viên kéo công việc từ đó |
-| **Chỉ số hiệu suất**  | Velocity                                                               | Cycle time                                                     | Average cycle time                                                                                         |
+| Type                    | Scrum                                                                  | Kanban                                                        | Scrumban                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Approach**            | Strict                                                                 | Flexible and relaxed                                          | Balanced                                                                                              |
+| **Roles**               | Defined roles: Product Owner, Scrum Master, Development Team           | No predefined roles, but many teams have a Project Manager    | No predefined roles, but there is usually a Project Manager                                           |
+| **Cycle/time**          | Fixed Sprint, usually 2-4 weeks                                        | Continuous workflow with no fixed cycle                       | Short work cycles called Iterations, at most 2 weeks                                                  |
+| **Work management**     | Push system: work is assigned to members                               | Pull system: members choose their own work                    | Pull & push system: the Project Manager pushes work into the To-Do column, and members pull from there |
+| **Performance metric**  | Velocity                                                               | Cycle time                                                    | Average cycle time                                                                                    |
 
-> Ở [Phần 2](/posts/scrum-ban-part-2/)
-> , mình sẽ chia sẻ cách vận hành Scrumban, những lưu ý trong quá trình áp dụng và ưu/nhược điểm của quy trình này. Hẹn gặp lại bạn nhé, pha sẵn ly trà chờ nha ^^~ ☕
+> In [Part 2](/posts/scrum-ban-part-2/)
+> I'll share how to run Scrumban, the things to watch out for when adopting it, and the pros and cons of this process. See you then, I'll have a cup of tea ready ^^~ ☕

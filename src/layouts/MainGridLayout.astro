@@ -26,6 +26,8 @@ interface Props {
 	setOGTypeArticle?: boolean;
 	headings?: MarkdownHeading[];
 	canonicalUrl?: string;
+	altLangUrl?: string;
+	alternates?: { lang: string; href: string }[];
 }
 
 const {
@@ -36,6 +38,8 @@ const {
 	setOGTypeArticle,
 	headings = [],
 	canonicalUrl,
+	altLangUrl,
+	alternates,
 } = Astro.props;
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
@@ -45,13 +49,13 @@ const mainPanelTop = siteConfig.banner.enable
 	? `calc(${BANNER_HEIGHT}vh - ${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem)`
 	: "5.5rem";
 ---
-<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle} canonicalUrl={canonicalUrl}>
+<Layout title={title} banner={banner} description={description} lang={lang} setOGTypeArticle={setOGTypeArticle} canonicalUrl={canonicalUrl} alternates={alternates}>
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>
 <div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
-        <Navbar></Navbar>
+        <Navbar altLangUrl={altLangUrl}></Navbar>
     </div>
 </div>
 
@@ -111,12 +115,11 @@ const mainPanelTop = siteConfig.banner.enable
     </div>
 </div>
 
-<script define:vars={{ BLOG_POST_WIDTH, PAGE_WIDTH }}>
+<script is:inline define:vars={{ BLOG_POST_WIDTH, PAGE_WIDTH }}>
 // Function to apply blog post width dynamically
 function applyBlogPostWidth() {
     const mainGrid = document.querySelector('#main-grid');
     const mainGridParent = mainGrid?.parentElement;
-    const tocContainer = document.querySelector('.absolute.w-full.z-0');
 
     if (mainGridParent) {
         // Check if current page is a blog post by looking at the URL path

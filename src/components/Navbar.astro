@@ -1,39 +1,52 @@
 ---
 import { Icon } from "astro-icon/components";
-import { navBarConfig, siteConfig } from "../config";
-import { LinkPresets } from "../constants/link-presets";
+import { getSiteTexts, navBarConfig, siteConfig } from "../config";
+import { getLangFromUrl } from "../i18n/translation";
+import { getLinkPresets } from "../constants/link-presets";
 import { LinkPreset, type NavBarLink } from "../types/config";
-import { url } from "../utils/url-utils";
+import { localizedUrl, stripLangPrefix, url } from "../utils/url-utils";
 import LightDarkSwitch from "./LightDarkSwitch.svelte";
 import Search from "./Search.svelte";
 import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
+interface Props {
+	class?: string;
+	altLangUrl?: string;
+}
 const className = Astro.props.class;
+const lang = getLangFromUrl(Astro.url);
+const otherLang = lang === "en" ? "vi" : "en";
+const siteTexts = getSiteTexts(lang);
+// Same page in the other language unless the page says otherwise (e.g. untranslated post)
+const altLangUrl =
+	Astro.props.altLangUrl ??
+	localizedUrl(stripLangPrefix(Astro.url.pathname.replace(url("/").replace(/\/$/, ""), "")), otherLang);
+const presets = getLinkPresets(lang);
 
 let links: NavBarLink[] = navBarConfig.links.map(
 	(item: NavBarLink | LinkPreset): NavBarLink => {
 		if (typeof item === "number") {
-			return LinkPresets[item];
+			return presets[item];
 		}
 		return item;
 	},
-);
+).map((l) => (l.external ? l : { ...l, url: localizedUrl(l.url, lang) }));
 ---
 <div id="navbar" class="z-50 onload-animation">
     <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
     <div class:list={[
         className,
         "card-base !overflow-visible max-w-[var(--page-width)] h-[4.5rem] !rounded-t-none mx-auto flex items-center justify-between px-4"]}>
-        <a href={url('/')} class="btn-plain scale-animation rounded-lg h-[3.25rem] px-5 font-bold active:scale-95">
+        <a href={localizedUrl('/', lang)} class="btn-plain scale-animation rounded-lg h-[3.25rem] px-5 font-bold active:scale-95">
             <div class="flex flex-row text-[var(--primary)] items-center text-md">
                 <Icon name="material-symbols:home-outline-rounded" class="text-[1.75rem] mb-1 mr-2" />
-                {siteConfig.title}
+                {siteTexts.title}
             </div>
         </a>
         <div class="hidden md:flex">
             {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                return <a aria-label={l.name} href={l.url} target={l.external ? "_blank" : null}
                           class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
                 >
                     <div class="flex items-center">
@@ -51,6 +64,11 @@ let links: NavBarLink[] = navBarConfig.links.map(
                         <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
                     </button>
             )}
+            <a aria-label={`Switch language to ${otherLang === "vi" ? "Tiếng Việt" : "English"}`} title={otherLang === "vi" ? "Tiếng Việt" : "English"} href={altLangUrl} data-no-swup
+               class="btn-plain scale-animation rounded-lg h-11 px-3 active:scale-90 flex items-center gap-1 font-bold text-sm">
+                <Icon name="material-symbols:translate" class="text-[1.25rem]"></Icon>
+                {otherLang.toUpperCase()}
+            </a>
             <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
             <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>

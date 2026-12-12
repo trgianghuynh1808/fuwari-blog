@@ -1,0 +1,15 @@
+---
+import { getPostSlug, getSortedPosts } from "../../../utils/content-utils";
+import PostView from "../../../views/PostView.astro";
+
+export async function getStaticPaths() {
+	const entries = await getSortedPosts("vi");
+	return entries.map((entry) => ({
+		params: { slug: getPostSlug(entry) },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+---
+<PostView entry={entry} lang="vi" />

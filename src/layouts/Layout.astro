@@ -4,7 +4,8 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
-import { profileConfig, siteConfig } from "@/config";
+import { getSiteTexts, profileConfig, siteConfig } from "@/config";
+import { getLangFromUrl } from "../i18n/translation";
 import {
 	AUTO_MODE,
 	BANNER_HEIGHT,
@@ -28,14 +29,19 @@ interface Props {
 	lang?: string;
 	setOGTypeArticle?: boolean;
 	canonicalUrl?: string;
+	alternates?: { lang: string; href: string }[];
 }
 
-let { title, banner, description, lang, setOGTypeArticle, canonicalUrl } = Astro.props;
+let { title, banner, description, lang, setOGTypeArticle, canonicalUrl, alternates = [] } = Astro.props;
+const pageLang = getLangFromUrl(Astro.url);
+const siteTexts = getSiteTexts(pageLang);
 
 // apply a class to the body element to decide the height of the banner, only used for initial page load
 // Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
 // so use Swup hooks instead to change the height immediately when a link is clicked
-const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
+const isHomePage =
+	pathsEqual(Astro.url.pathname, url("/")) ||
+	pathsEqual(Astro.url.pathname, url("/vi/"));
 
 // defines global css variables
 // why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
@@ -48,9 +54,9 @@ const enableBanner = siteConfig.banner.enable;
 
 let pageTitle: string;
 if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
+	pageTitle = `${title} - ${siteTexts.title}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	pageTitle = `${siteTexts.title} - ${siteTexts.subtitle}`;
 }
 
 const favicons: Favicon[] =
@@ -58,7 +64,7 @@ const favicons: Favicon[] =
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
-	lang = `${siteConfig.lang}`;
+	lang = pageLang;
 }
 const siteLang = lang.replace("_", "-");
 
@@ -83,7 +89,7 @@ const bannerOffset = bannerOffsetByPosition[bannerPosition as keyof typeof banne
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
 
-		<meta property="og:site_name" content={siteConfig.title}>
+		<meta property="og:site_name" content={siteTexts.title}>
 		<meta property="og:url" content={Astro.url}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
@@ -125,8 +131,9 @@ const bannerOffset = bannerOffsetByPosition[bannerPosition as keyof typeof banne
 		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 		{canonicalUrl && (
 			<>
-				<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+				{siteLang === "en" && <link rel="alternate" hreflang="x-default" href={canonicalUrl} />}
 				<link rel="alternate" hreflang={siteLang} href={canonicalUrl} />
+				{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
 			</>
 		)}
 
@@ -174,8 +181,8 @@ const bannerOffset = bannerOffsetByPosition[bannerPosition as keyof typeof banne
 		<script is:inline type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "WebSite",
-			name: siteConfig.title,
-			description: siteConfig.subtitle,
+			name: siteTexts.title,
+			description: siteTexts.subtitle,
 			url: Astro.site,
 			author: {
 				"@type": "Person",
@@ -195,11 +202,11 @@ const bannerOffset = bannerOffsetByPosition[bannerPosition as keyof typeof banne
 		})}></script>
 
 		<!-- Pagefind search script -->
-		    <script src="/pagefind/pagefind.js" defer></script>
+		    <script is:inline src="/pagefind/pagefind.js" defer></script>
 
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
-		  data-overlayscrollbars-initialize data-pagefind-lang="en"
+		  data-overlayscrollbars-initialize data-pagefind-lang={siteLang}
 	>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
@@ -458,7 +465,7 @@ const setup = () => {
 	window.swup.hooks.on('visit:start', (visit: {to: {url: string}}) => {
 		// change banner height immediately when a link is clicked
 		const bodyElement = document.querySelector('body')
-		if (pathsEqual(visit.to.url, url('/'))) {
+		if (pathsEqual(visit.to.url, url('/')) || pathsEqual(visit.to.url, url('/vi/'))) {
 			bodyElement!.classList.add('lg:is-home');
 		} else {
 			bodyElement!.classList.remove('lg:is-home');

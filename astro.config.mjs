@@ -42,6 +42,12 @@ export default defineConfig({
   base: "/",
   trailingSlash: "always",
 
+  i18n: {
+      defaultLocale: "en",
+      locales: ["en", "vi"],
+      routing: { prefixDefaultLocale: false },
+  },
+
   integrations: [
       tailwind({
           nesting: true,
@@ -113,7 +119,9 @@ export default defineConfig({
           }
       }),
       svelte(),
-      sitemap(),
+      sitemap({
+          i18n: { defaultLocale: "en", locales: { en: "en-US", vi: "vi-VN" } },
+      }),
 	],
 
   markdown: {

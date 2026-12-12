@@ -1,15 +1,13 @@
-import { getSortedPosts, getCategoryList, getTagList } from "@utils/content-utils";
+import { getPostSlug, getSortedPosts } from "@utils/content-utils";
+import { SUPPORTED_LANGS } from "@i18n/translation";
 import { PAGE_SIZE } from "@constants/constants";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
 	const site = context.site ?? "https://blog.eridev.asia/";
-	const posts = await getSortedPosts();
-	const categories = await getCategoryList();
-	const tags = await getTagList();
 
-	// Calculate total pages needed
-	const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+	// Language prefix: default language (en) has none
+	const prefix = (lang: string) => (lang === "en" ? "" : `${lang}/`);
 
 	// Generate sitemap entries
 	const sitemapEntries = [];
@@ -48,9 +46,14 @@ export async function GET(context: APIContext) {
 
 	const currentDate = formatDate(new Date());
 
+	for (const lang of SUPPORTED_LANGS) {
+	const posts = await getSortedPosts(lang);
+	const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+	const p = prefix(lang);
+
 	// Homepage (highest priority)
 	sitemapEntries.push({
-		loc: cleanUrl(''),
+		loc: cleanUrl(p),
 		lastmod: currentDate,
 		priority: "1.0",
 		changefreq: "daily"
@@ -58,7 +61,7 @@ export async function GET(context: APIContext) {
 
 	// About page
 	sitemapEntries.push({
-		loc: cleanUrl('about/'),
+		loc: cleanUrl(`${p}about/`),
 		lastmod: currentDate,
 		priority: "0.8",
 		changefreq: "monthly"
@@ -66,7 +69,7 @@ export async function GET(context: APIContext) {
 
 	// Archive page
 	sitemapEntries.push({
-		loc: cleanUrl('archive/'),
+		loc: cleanUrl(`${p}archive/`),
 		lastmod: currentDate,
 		priority: "0.8",
 		changefreq: "weekly"
@@ -75,7 +78,7 @@ export async function GET(context: APIContext) {
 	// Blog posts (high priority for content)
 	posts.forEach((post) => {
 		sitemapEntries.push({
-			loc: cleanUrl(`posts/${post.slug}/`),
+			loc: cleanUrl(`${p}posts/${getPostSlug(post)}/`),
 			lastmod: post.data.updated
 				? formatDate(new Date(post.data.updated))
 				: formatDate(new Date(post.data.published)),
@@ -87,11 +90,13 @@ export async function GET(context: APIContext) {
 	// Paginated pages (lower priority)
 	for (let page = 2; page <= totalPages; page++) {
 		sitemapEntries.push({
-			loc: cleanUrl(`${page}/`),
+			loc: cleanUrl(`${p}${page}/`),
 			lastmod: currentDate,
 			priority: "0.6",
 			changefreq: "weekly"
 		});
+	}
+
 	}
 
 	// Generate XML with proper formatting

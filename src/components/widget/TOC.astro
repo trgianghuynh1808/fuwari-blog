@@ -16,7 +16,7 @@ for (const heading of headings) {
 }
 
 const className = Astro.props.class;
-const isPostsRoute = Astro.url.pathname.startsWith(url("/posts/"));
+const isPostsRoute = /^\/(vi\/)?posts\//.test(Astro.url.pathname.replace(url("/").replace(/\/$/, ""), ""));
 
 const removeTailingHash = (text: string) => {
 	let lastIndexOfHash = text.lastIndexOf("#");

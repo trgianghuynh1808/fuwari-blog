@@ -1,15 +1,6 @@
-import { siteConfig } from "../config";
 import type I18nKey from "./i18nKey";
 import { en } from "./languages/en";
-import { es } from "./languages/es";
-import { id } from "./languages/id";
-import { ja } from "./languages/ja";
-import { ko } from "./languages/ko";
-import { th } from "./languages/th";
-import { tr } from "./languages/tr";
 import { vi } from "./languages/vi";
-import { zh_CN } from "./languages/zh_CN";
-import { zh_TW } from "./languages/zh_TW";
 
 export type Translation = {
 	[K in I18nKey]: string;
@@ -18,31 +9,50 @@ export type Translation = {
 const defaultTranslation = en;
 
 const map: { [key: string]: Translation } = {
-	es: es,
 	en: en,
 	en_us: en,
 	en_gb: en,
 	en_au: en,
-	zh_cn: zh_CN,
-	zh_tw: zh_TW,
-	ja: ja,
-	ja_jp: ja,
-	ko: ko,
-	ko_kr: ko,
-	th: th,
-	th_th: th,
 	vi: vi,
 	vi_vn: vi,
-	id: id,
-	tr: tr,
-	tr_tr: tr,
 };
 
 export function getTranslation(lang: string): Translation {
 	return map[lang.toLowerCase()] || defaultTranslation;
 }
 
-export function i18n(key: I18nKey): string {
-	const lang = siteConfig.lang || "en";
-	return getTranslation(lang)[key];
+export const DEFAULT_LANG = "en";
+export const SUPPORTED_LANGS = ["en", "vi"] as const;
+export type SiteLang = (typeof SUPPORTED_LANGS)[number];
+
+export function isSupportedLang(lang: string | undefined | null): lang is SiteLang {
+	return !!lang && (SUPPORTED_LANGS as readonly string[]).includes(lang);
+}
+
+/** "/vi/archive/" -> "vi", everything else -> default language */
+export function getLangFromPath(pathname: string): SiteLang {
+	const first = pathname.split("/").filter(Boolean)[0];
+	return isSupportedLang(first) && first !== DEFAULT_LANG ? first : DEFAULT_LANG;
+}
+
+export function getLangFromUrl(url: URL): SiteLang {
+	return getLangFromPath(url.pathname);
+}
+
+/**
+ * Translate a UI string. In the browser the language is read from <html lang>,
+ * on the server pass it explicitly (see useTranslations).
+ */
+export function i18n(key: I18nKey, lang?: string): string {
+	let l = lang;
+	if (!l && typeof document !== "undefined") {
+		l = document.documentElement.lang;
+	}
+	return getTranslation(l || DEFAULT_LANG)[key];
+}
+
+/** For .astro files: const i18n = useTranslations(Astro.url) */
+export function useTranslations(url: URL) {
+	const lang = getLangFromUrl(url);
+	return (key: I18nKey) => i18n(key, lang);
 }
