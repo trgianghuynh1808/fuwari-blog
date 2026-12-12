@@ -1,59 +1,80 @@
-/* This is a script to create a new post markdown file with front-matter */
+/*
+ * Create a new post folder with an English (index.md) and a Vietnamese (index.vi.md) file.
+ *
+ * Usage:
+ *   pnpm new-post <slug> ["Post title"] [--no-vi]
+ *
+ * Example:
+ *   pnpm new-post my-first-post "My First Post"
+ *   -> src/content/posts/my-first-post/index.md
+ *   -> src/content/posts/my-first-post/index.vi.md
+ */
 
-import fs from "fs"
-import path from "path"
+import fs from "node:fs"
+import path from "node:path"
+
+const POSTS_DIR = "./src/content/posts"
 
 function getDate() {
   const today = new Date()
   const year = today.getFullYear()
   const month = String(today.getMonth() + 1).padStart(2, "0")
   const day = String(today.getDate()).padStart(2, "0")
-
   return `${year}-${month}-${day}`
 }
 
-const args = process.argv.slice(2)
-
-if (args.length === 0) {
-  console.error(`Error: No filename argument provided
-Usage: npm run new-post -- <filename>`)
-  process.exit(1) // Terminate the script and return error code 1
-}
-
-let fileName = args[0]
-
-// Add .md extension if not present
-const fileExtensionRegex = /\.(md|mdx)$/i
-if (!fileExtensionRegex.test(fileName)) {
-  fileName += ".md"
-}
-
-const targetDir = "./src/content/posts/"
-const fullPath = path.join(targetDir, fileName)
-
-if (fs.existsSync(fullPath)) {
-  console.error(`Error: File ${fullPath} already exists `)
+function fail(message) {
+  console.error(`Error: ${message}`)
   process.exit(1)
 }
 
-// recursive mode creates multi-level directories
-const dirPath = path.dirname(fullPath)
-if (!fs.existsSync(dirPath)) {
-    fs.mkdirSync(dirPath, { recursive: true })
+const args = process.argv.slice(2)
+const withVi = !args.includes("--no-vi")
+const positional = args.filter((a) => !a.startsWith("--"))
+
+if (positional.length === 0) {
+  fail(`No slug provided
+Usage: pnpm new-post <slug> ["Post title"] [--no-vi]`)
 }
 
-const content = `---
-title: ${args[0]}
+const slug = positional[0].trim()
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+  fail(`Invalid slug "${slug}". Use lowercase letters, digits and hyphens only (e.g. my-first-post)`)
+}
+
+const title =
+  positional[1]?.trim() ||
+  slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")
+
+const postDir = path.join(POSTS_DIR, slug)
+if (fs.existsSync(postDir)) {
+  fail(`${postDir} already exists`)
+}
+
+const frontmatter = `---
+title: "${title.replace(/"/g, '\\"')}"
 published: ${getDate()}
-description: ''
-image: ''
+description: ""
+image: ""
 tags: []
-category: ''
-draft: false 
-lang: ''
+category: ""
+draft: true
 ---
+
 `
 
-fs.writeFileSync(path.join(targetDir, fileName), content)
+fs.mkdirSync(postDir, { recursive: true })
+fs.writeFileSync(path.join(postDir, "index.md"), frontmatter)
+console.log(`Created ${path.join(postDir, "index.md")}  (English, default)`)
 
-console.log(`Post ${fullPath} created`)
+if (withVi) {
+  fs.writeFileSync(path.join(postDir, "index.vi.md"), frontmatter)
+  console.log(`Created ${path.join(postDir, "index.vi.md")}  (Vietnamese)`)
+}
+
+console.log(`
+Next: write the post, put images in ${postDir}/, and see docs/WRITING.md
+Preview: pnpm dev -> http://localhost:4321/posts/${slug}/ (drafts show in dev only)`)

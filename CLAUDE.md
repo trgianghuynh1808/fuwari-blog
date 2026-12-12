@@ -1,6 +1,6 @@
 # Góc nhỏ của Eri — hướng dẫn cho Claude
 
-Blog cá nhân (Astro + Fuwari) của Eri, một Software Engineer. Bài viết nằm ở `src/content/posts/<slug>/index.md`, template ở `src/content/posts/_templates/post.md`.
+Blog cá nhân (Astro + Fuwari) của Eri, một Software Engineer. Bài viết nằm ở `src/content/posts/<slug>/index.md` (EN) và `index.vi.md` (VI). Tạo bài mới bằng `pnpm new-post <slug> "Tiêu đề"`. Hướng dẫn quy trình viết/dịch: `docs/WRITING.md`.
 
 ## Giọng điệu của blog
 

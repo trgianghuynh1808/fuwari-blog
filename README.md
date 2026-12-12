@@ -20,7 +20,6 @@ Quick map of everything the blog depends on. Check here first when something bre
 | **GitHub Actions** | `Keep Supabase Alive` workflow queries Supabase every 2 days | Repo → Actions | Needs repo secrets (see below). Scheduled runs can be delayed or skipped |
 | **UptimeRobot** | Pings `https://blog.eridev.asia/` every 5 minutes (uptime + keeps site warm) | uptimerobot.com | Free plan, 1 HTTP monitor |
 | **Pagefind** | Static search index, generated during build | Build step | No account needed |
-| **Obsidian + Templater** | Writing environment (local only) | Local machine | See "Writing a new post" |
 
 ## 🔐 Environment Variables
 
@@ -38,29 +37,17 @@ GitHub repository secrets (Settings → Secrets and variables → Actions), used
 
 ## ✍️ Writing a New Post
 
-Posts are written in Obsidian and previewed with the dev server.
+Posts are written in any editor (Zed, VS Code...) and previewed with the dev server. Every post is a folder with an English file (default) and an optional Vietnamese file:
 
-**One-time setup**
-1. Open `src/content/posts` as an Obsidian vault (*Open folder as vault*, not *Create new vault*).
-2. Settings → Files and links:
-   - Default location for new attachments: *Same folder as current file*
-   - Use [[Wikilinks]]: off
-   - New link format: *Relative path to file*
-3. Install the **Templater** community plugin, set Template folder location to `_templates`.
-4. Settings → Hotkeys: bind *Templater: Create new note from template* to **Ctrl + Cmd + N**.
+```
+src/content/posts/<slug>/index.md      # English (default, served at /posts/<slug>/)
+src/content/posts/<slug>/index.vi.md   # Vietnamese (served at /vi/posts/<slug>/)
+```
 
-**Every new post**
-1. Press **Ctrl + Cmd + N** and choose the `post` template, then enter the post title.
-   A folder `slug/index.md` is created with frontmatter and `draft: true`.
-2. Fill in `description`, `tags`, `category`, then write the content.
-3. Paste images with Cmd + V. Rename them without spaces and link as `![alt](./image.png)`. Cover image goes in `image: "./thumbnail.jpg"`.
-4. Preview: run `pnpm dev` and open `localhost:4321`. Drafts are visible in dev mode only.
-5. When ready, set `draft: false`, then `git add`, `commit`, `push`. Vercel deploys automatically.
-
-**Good to know**
-- Edit frontmatter in Obsidian *Source mode* (Cmd + E). The Properties panel may rewrite the YAML and flag tags with spaces in red, which is harmless for Astro.
-- Prefer GitHub-style callouts (`> [!NOTE]`) so they render in both Obsidian and the site. Fuwari-only syntax (`:::tip[Title]`, `::github{repo="..."}`, code block options) is listed inside the template.
-- `_templates/` and `.obsidian/` are not part of the site: Astro ignores files starting with `_`, and `.obsidian/` is gitignored.
+1. `pnpm new-post <slug> "Post title"` creates the folder, both files and the frontmatter (`draft: true`).
+2. Write the post, put images in the same folder.
+3. Ask Claude Code to translate / review the tone (see [`docs/WRITING.md`](docs/WRITING.md) for the full guide, prompts and Markdown syntax cheat sheet).
+4. Preview with `pnpm dev` (drafts are visible in dev only), then set `draft: false`, commit and push. Vercel deploys automatically.
 
 ## 🚀 Local Development
 
@@ -79,7 +66,7 @@ Posts are written in Obsidian and previewed with the dev server.
 | `pnpm preview`             | Previews the build locally                       |
 | `pnpm check`               | Runs checks for errors in the code               |
 | `pnpm format`              | Formats the code using Biome                     |
-| `pnpm new-post <filename>` | Creates a post from the terminal (alternative to Obsidian) |
+| `pnpm new-post <slug> ["Title"]` | Creates `<slug>/index.md` + `index.vi.md` (add `--no-vi` for English only) |
 
 ## 🛠️ Troubleshooting
 

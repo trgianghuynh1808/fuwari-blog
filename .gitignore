@@ -32,5 +32,3 @@ yarn.lock
 
 .env.local
 
-# Obsidian vault config
-src/content/posts/.obsidian/
